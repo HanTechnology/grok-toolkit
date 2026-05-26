@@ -1,50 +1,50 @@
-# AGENTS Guide
+# AGENTS Guide — grok-toolkit
 
-From the repo root, this bundle stays intentionally thin and non-control-plane. Use this file to understand boundaries and reading order, not to re-state the routing table. Local routing, category nuance, helper fit and discovery, browser-helper discovery, adjacent-pack discoverability, supplementary local skill discoverability, and compact workspace reminders belong to `.opencode/reference/routing-matrix.md`. Support and validation claims belong to the support references. Detailed workspace guidance belongs to the workspace reference.
+This repo provides curated skills and conventions for Grok. It is intentionally thin as a control plane and thick as a quality and knowledge layer.
+
+From the repo root, read in this order when you need to understand routing, boundaries, or workspace rules.
 
 ## What each document owns
 
-1. `.opencode/commands/route-domain.md` is the local command entry point.
-2. `.opencode/reference/routing-matrix.md` is the authoritative local routing and helper map. It owns request-shape buckets, routing pack choices, recommended starting categories, helper fit and helper discovery, browser-helper discovery, adjacent-pack discoverability including planned adjacent references, supplementary local skill discoverability, supplementary UI refinement notes, and compact workspace reminders.
-3. `.opencode/reference/support-policy.md` is the authoritative support-policy reference for public claim boundaries.
-4. `.opencode/reference/workflow-catalog.md` is the authoritative validated-workflow inventory.
-5. `.opencode/reference/workspace-model.md` is the authoritative workspace-guidance reference.
-6. `.opencode/reference/capability-matrix.json` remains the machine-readable source of truth for `validated`, `guided`, and `planned` support tiers.
+1. `reference/routing-guidance.md` — the authoritative local map for request shape → recommended starting skill(s), when to layer refinement packs (impeccable, critique, distill, etc.), and helper fit.
+2. `reference/support-policy.md` + `reference/workflow-catalog.md` + `reference/capability-matrix.json` — support tier definitions and the current validated workflow inventory. Never widen public claims beyond what the manifest declares.
+3. `reference/quality-gates.md` and `reference/design-anti-slop.md` — the non-negotiable quality bar and the shared ban list for sloppy output.
+4. `reference/workspace-model.md` and `reference/project-setup-policy.md` — workspace placement and the strong preference for refining existing projects before greenfield creation.
+5. `reference/grok-native-behavior.md` (or equivalent) — notes on what Grok provides natively (tools, subagents, MCP, project rules, plugin system) versus what this bundle layers on top.
 
-## Read this bundle in order
+## 5-step operational checklist (for this repo and for projects that adopt the managed block)
 
-1. Start with `.opencode/reference/routing-matrix.md` to classify the request and choose the local route.
-2. Check `.opencode/reference/support-policy.md` and `.opencode/reference/workflow-catalog.md` before making any support or validation claim.
-3. Read `.opencode/reference/workspace-model.md` when output placement or repo/worktree boundaries matter.
+1. Read `reference/routing-guidance.md` first to classify the work and choose the primary skill.
+2. Check `reference/support-policy.md`, `reference/workflow-catalog.md`, and `reference/capability-matrix.json` before making any "supported" or "validated" claim.
+3. For any UI, visual, or documentation-heavy task, re-read `reference/design-anti-slop.md` and `reference/quality-gates.md`.
+4. When language consistency or product surface registers matter, bring in `service-vernacular`.
+5. Before writing new greenfield code or docs, check whether an existing project should be refined instead (see `reference/project-setup-policy.md`).
 
-## 5-step operational checklist
+## Design intent checkpoint (non-negotiable here)
 
-1. Read `.opencode/reference/routing-matrix.md` first. It remains the authoritative local routing and helper map.
-2. Classify the bucket, primary pack, at most one adjacent pack, and category from the matrix.
-3. Check `.opencode/reference/opencode-compatibility-model.md` before calling a command, skill, metadata field, or harness behavior native OpenCode or enhanced `oh-my-openagent` behavior.
-4. Check `.opencode/reference/support-policy.md`, `.opencode/reference/workflow-catalog.md`, and `.opencode/reference/capability-matrix.json` before making support or workflow claims.
-5. Check `.opencode/reference/workspace-model.md` and `.opencode/reference/project-setup-policy.md` before giving workspace or setup guidance.
+For greenfield UI work or when adopting this toolkit mid-project:
 
-Keep the checklist matrix first. Do not copy the helper invocation table, routing rows, browser helper discovery, or planned adjacent pack list into this file.
+- Inspect project-local design sources first: root `DESIGN.md`, `.impeccable.md`, tokens, themes, component primitives, representative screens, existing usage of `impeccable` or `critique`.
+- If those sources are missing, conflicting, or too vague to choose typography, color, spacing, motion, hierarchy, or component affordance, ask **one focused Question** to define the missing intent instead of guessing.
+- Keep the question concrete: target audience, primary use case, brand personality/tone, reference products, accessibility/platform constraints, and whether the project should create or update a local `DESIGN.md`.
 
-## Design intent checkpoint
+Once the answer exists, route through the primary skill (`frontend-web`, `mobile-app`, `architecture-integration`, etc.) and only then layer `impeccable`, `critique`, or other refinement skills on purpose.
 
-For greenfield UI work or midstream toolkit adoption, inspect project-local design sources before implementing: the user request, root `DESIGN.md`, `.impeccable.md`, tokens, themes, component primitives, and representative screens. If those sources are missing, conflicting, or too vague to choose typography, color, spacing, motion, hierarchy, and component affordance, ask one focused `Question` to define the missing intent instead of guessing from code.
-
-Keep the question concrete: target audience, primary use case, brand personality or tone, reference products, accessibility or platform constraints, and whether the project should create or update a local `DESIGN.md` or equivalent design-system note. Once the answer is available, keep route authority in `.opencode/reference/routing-matrix.md`: `frontend-web` and `mobile-app` remain primary for UI work, `visual-engineering` starts the harness lane, `.opencode/reference/design-md-selection-protocol.md` stays supplementary reference material, and `.opencode/skills/impeccable/SKILL.md` remains supplementary context gathering and refinement guidance. This checkpoint does not create a new route, helper, support tier, or validation claim.
-
-## Separate axes, kept distinct
-
-- `bucket` means the fixed request-shape grouping used for first-pass classification.
-- `pack` means the local expert route chosen from the matrix.
-- `category` means the recommended starting harness lane, not a permanent lock.
-- `helper` means an optional built-in aid named by the matrix when it strengthens execution.
-- support or validation status means whether coverage is `validated`, `guided`, or `planned`, and that authority stays with `.opencode/reference/capability-matrix.json`, `.opencode/reference/support-policy.md`, and `.opencode/reference/workflow-catalog.md`.
-
-Keep those axes separate here. This file does not restate the full routing matrix, does not widen support claims, and does not treat upstream helper roles as locally owned policy. Built-in helpers remain upstream-owned and non-normative in this file. For category nuance, helper fit, browser-helper discovery, adjacent-pack discoverability, and supplementary local skill discoverability, defer to `.opencode/reference/routing-matrix.md`.
+This checkpoint does not create a new route. It protects quality.
 
 ## Workspace reminder
 
-The bundle-wide workspace rule is simple here: new greenfield work started from the active repo or worktree defaults to `workspace/{project-name}-{domain}`, while existing projects stay in place. For the detailed convention and non-goals, read `.opencode/reference/workspace-model.md`.
+New greenfield outputs default to `workspace/{project-name}-{domain}`. Existing work stays in place. See `reference/workspace-model.md` for the full convention and rationale.
 
-If a request needs concrete routing, category guidance, helper selection, browser-helper discovery, adjacent-pack pairing and discoverability, or supplementary local skill discoverability, go to `.opencode/reference/routing-matrix.md` first. If it needs a public support statement, check `.opencode/reference/support-policy.md` and `.opencode/reference/workflow-catalog.md` before claiming anything beyond the current validated surface.
+## Separate axes, kept distinct
+
+- Request shape / bucket (from routing-guidance)
+- Primary skill (the expert pack chosen for the core work)
+- Refinement layer (impeccable, critique, distill, service-vernacular, etc. — invoked explicitly when the task calls for it)
+- Support tier (`validated` / `guided` / `planned` — authority lives in capability-matrix + support-policy)
+
+Do not collapse these.
+
+If a request needs concrete routing or skill selection, go to `reference/routing-guidance.md`. If it needs a public support statement, check the support and workflow references first.
+
+This file stays short on purpose. The real operating system lives in `reference/`.

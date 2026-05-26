@@ -1,6 +1,28 @@
 # Changelog
 
-All notable changes to `oh-my-openagent-toolkit` are tracked here.
+All notable changes to `grok-toolkit` (migrated from oh-my-openagent-toolkit) are tracked here.
+
+## v0.1.0 - 2026-05-26 — Initial Grok Migration Release
+
+Major migration from the original `oh-my-openagent-toolkit` (OpenCode/oh-my-openagent companion) to a first-class Grok-native toolkit.
+
+### Highlights
+- Complete structural migration to Grok plugin format (`skills/` + `reference/` at root, `plugin.json`).
+- All 45 skills and full reference/governance layer ported and normalized.
+- Successful validation: installs cleanly via `grok plugin install` and exposes all skills.
+- Core quality assets preserved and adapted: Impeccable v3.1.1 (full), critique, service-vernacular, architecture-integration, frontend-web + overlays, devops, data, QA, backend families, etc.
+- New Grok-first documentation: `routing-guidance.md`, updated support policy, workspace model, quality gates, design anti-slop, etc.
+- Legacy OpenCode/oh-my-openagent-specific CLI, tests, and heavy installer moved to `legacy/` (historical record only).
+- Many skills received improved `when-to-use` frontmatter for better Grok auto-invocation.
+- Root curated for clean GitHub publication (new payload dominant).
+
+This release makes the excellent curated skills and operating layer from the original project immediately usable and discoverable inside Grok.
+
+See `MIGRATION-PLAN.md` for full details of the port.
+
+---
+
+All notable changes to the original `oh-my-openagent-toolkit` (pre-migration) are below for historical reference.
 
 This repository uses SemVer-style release tags (`vMAJOR.MINOR.PATCH`) even though it is a project-local OpenCode bundle rather than a package artifact. The `VERSION` file is the local toolkit version source of truth; tags and GitHub Releases are added only when a release is published.
 

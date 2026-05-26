@@ -1,0 +1,13 @@
+{
+  "name": "grok-toolkit",
+  "version": "0.1.0",
+  "description": "Curated high-signal skills, design quality systems (impeccable, critique), service language companion, and team conventions for Grok. Includes architecture, frontend, backend family packs, devops, data, QA, and refinement layers.",
+  "author": {
+    "name": "HanTechnology (ported from oh-my-openagent-toolkit)",
+    "url": "https://github.com/HanTechnology/grok-toolkit"
+  },
+  "skills": "skills/",
+  "reference": "reference/",
+  "homepage": "https://github.com/HanTechnology/grok-toolkit",
+  "license": "MIT"
+}

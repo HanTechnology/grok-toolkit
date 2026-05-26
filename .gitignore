@@ -1,15 +1,27 @@
 ### Example user template template
 ### Example user template
 
-# IntelliJ project files
-.idea
+# Build / generated
+*.log
+*.tmp
+.DS_Store
+
+# Legacy (original oh-my-openagent-toolkit CLI and tests - kept for history only)
+legacy/
+
+# Local Grok plugin install artifacts (when testing locally)
+.installed-plugins-test/
+
+# Editor / IDE
+.idea/
 *.iml
-out
-gen
+.vscode/
+.code/
 
-# Visual Studio Code project files
-.code
+# Node (if any leftover)
+node_modules/
+package-lock.json
 
-# oh-my-openagent-toolkit project files
-.sisyphus
-/.omo
+# Misc
+*.swp
+*~
