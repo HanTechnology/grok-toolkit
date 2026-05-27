@@ -46,17 +46,17 @@ grok inspect
 
 You should see skills such as `impeccable`, `critique`, `frontend-web`, `architecture-integration`, `service-vernacular`, and many domain packs.
 
-### 2. Adopt the conventions in a project (optional but powerful)
+### 2. Adopt the conventions in a project (via CLI)
 
 From the project root:
 
 ```sh
-npx grok-toolkit init --apply
+npx grok-toolkit init
 ```
 
-This safely appends a **GROK-TOOLKIT MANAGED BLOCK** to your `AGENTS.md` (it will not touch your own content outside the markers).
+This creates the necessary `.grok/` structure and safely inserts a **GROK-TOOLKIT MANAGED BLOCK** into your `AGENTS.md` (project content outside the markers is never touched).
 
-Or manually add the block — see the template in this repo's `src/cli/templates/agents-managed-block.md`.
+See `INSTALL.md` for more CLI options (`doctor`, `validate`).
 
 ### 3. Start working
 

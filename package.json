@@ -1,0 +1,52 @@
+{
+  "name": "grok-toolkit",
+  "version": "0.1.0",
+  "description": "Curated high-signal skills and team conventions for Grok. Install as a Grok plugin or use the CLI for project-local setup.",
+  "type": "module",
+  "bin": {
+    "grok-toolkit": "./bin/grok-toolkit.mjs",
+    "gtk": "./bin/grok-toolkit.mjs"
+  },
+  "scripts": {
+    "test": "node --check bin/grok-toolkit.mjs",
+    "prepare": "node --check bin/grok-toolkit.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "grok",
+    "skills",
+    "plugin",
+    "ai",
+    "agent",
+    "xai",
+    "impeccable",
+    "architecture",
+    "frontend",
+    "backend"
+  ],
+  "author": "HanTechnology",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HanTechnology/grok-toolkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HanTechnology/grok-toolkit/issues"
+  },
+  "homepage": "https://github.com/HanTechnology/grok-toolkit#readme",
+  "files": [
+    "bin/",
+    "skills/",
+    "reference/",
+    "README.md",
+    "AGENTS.md",
+    "INSTALL.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "VERSION",
+    "plugin.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
